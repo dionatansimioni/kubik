@@ -45,6 +45,12 @@ class SiteTest(unittest.TestCase):
         for mod in re.findall(r'from "\./([^"]+)"', self.html):
             self.assertTrue((SITE / mod).is_file(), mod)
 
+    def test_demo_modules_exist(self):
+        for mod in ("demo.js", "desktop.js", "core.js"):
+            self.assertTrue((SITE / mod).is_file(), mod)
+        # A demonstração distingue a prévia do destino do "fantasma" da troca.
+        self.assertIn('$(".drop:not(.ghost)")', (SITE / "demo.js").read_text(encoding="utf-8"))
+
     def test_no_external_scripts(self):
         self.assertEqual(self.refs.scripts, [])
 

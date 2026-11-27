@@ -86,7 +86,7 @@ python3 -m unittest discover -s tests    # everything, including real KWin
 
 Design notes and lessons learned (in Portuguese) are in `docs/DESIGN.md`.
 
-The screenshots and GIFs come from a real Plasma session recorded in the test environment: `scripts/showcase.sh`. The website lives in `site/` and is published by `.github/workflows/pages.yml`.
+The screenshots and GIFs come from a real Plasma session recorded in the test environment: `scripts/showcase.sh`. The website lives in `site/` and is published by `.github/workflows/pages.yml`. Its interactive desktop runs the real layout core: `site/core.js` is generated from `kubik/src/core` (`scripts/node.sh kubik npm run build:site`; a test fails if it is stale).
 
 ## License
 
