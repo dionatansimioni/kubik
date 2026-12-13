@@ -1,0 +1,182 @@
+# Kubik システムトレイアイコンの日本語訳。
+# ソーステキスト (msgid) は英語で、QML (i18n) および
+# src/tray/logic.ts (CURVE_CHOICES) にあります。ビルド時に tools/msgfmt.mjs でコンパイルされます。
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "General"
+msgstr "全般"
+
+msgid "Exceptions"
+msgstr "除外"
+
+msgid "Animation"
+msgstr "アニメーション"
+
+msgid "Check the apps that should always float, outside the tiling."
+msgstr "タイルの対象外として、常にフローティングにするアプリを選択します。"
+
+msgid "Class of an app that is not open (e.g. steam)"
+msgstr "開いていないアプリのクラス (例: steam)"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "not open"
+msgstr "開いていません"
+
+msgid "Always floating (built-in): %1. Also dialogs, fixed-size windows and windows on some desktops."
+msgstr "常にフローティング (組み込み): %1。ダイアログ、固定サイズのウィンドウ、一部のデスクトップのウィンドウも含みます。"
+
+msgid "Tiling on"
+msgstr "タイル化 有効"
+
+msgid "Tiling"
+msgstr "タイル化"
+
+msgid "Gaps"
+msgstr "間隔"
+
+msgid "px"
+msgstr "px"
+
+msgid "Border"
+msgstr "枠線"
+
+msgid "Tile windows on these screens"
+msgstr "これらの画面のウィンドウをタイル化"
+
+msgid "Configure…"
+msgstr "設定..."
+
+msgid "Duration:"
+msgstr "長さ:"
+
+msgid "no animation"
+msgstr "アニメーションなし"
+
+msgid "%1 ms"
+msgstr "%1 ミリ秒"
+
+msgid "Curve:"
+msgstr "カーブ:"
+
+msgid "Preview:"
+msgstr "プレビュー:"
+
+msgid "Applies to windows being rearranged and to the fades of the border, the drop preview and the tabs. Plasma's global animation speed also applies."
+msgstr "ウィンドウの再配置、枠線のフェード、ドロッププレビュー、タブに適用されます。Plasma のグローバルなアニメーション速度も適用されます。"
+
+msgid "Tiling:"
+msgstr "タイル化:"
+
+msgid "On (shortcut: Meta+Y)"
+msgstr "有効 (ショートカット: Meta+Y)"
+
+msgid "Gaps between windows:"
+msgstr "ウィンドウ間の間隔:"
+
+msgid "%1 px"
+msgstr "%1 px"
+
+msgid "Gaps at the screen edges:"
+msgstr "画面端の間隔:"
+
+msgid "Highlight border:"
+msgstr "強調枠線:"
+
+msgid "Around the focused window (system accent color)"
+msgstr "フォーカスされたウィンドウの周囲 (システムのアクセントカラー)"
+
+msgid "Border width:"
+msgstr "枠線の太さ:"
+
+msgid "Smooth"
+msgstr "スムーズ"
+
+msgid "Linear"
+msgstr "リニア"
+
+msgid "Strong ease-out"
+msgstr "強いイーズアウト"
+
+msgid "Bounce"
+msgstr "バウンス"
+
+msgid "Tiling off (Meta+Y turns it on)"
+msgstr "タイル化 無効 (Meta+Y で有効化)"
+
+msgid "Tiling on · gaps %1 px · border %2"
+msgstr "タイル化 有効 · 間隔 %1 px · 枠線 %2"
+
+msgid "off"
+msgstr "無効"
+
+msgid "Updates:"
+msgstr "アップデート:"
+
+msgid "Check GitHub for new versions"
+msgstr "GitHub で新しいバージョンを確認"
+
+msgid "New version %1 available"
+msgstr "新しいバージョン %1 が利用可能です"
+
+msgid "Animations start after you log out and back in."
+msgstr "ログアウトして再度ログインするとアニメーションが開始されます。"
+
+msgid "The tiling script is not running. Turn it on in System Settings › Window Management › KWin Scripts."
+msgstr "タイル化スクリプトが実行されていません。システム設定 › ウィンドウ管理 › KWin スクリプト で有効にしてください。"
+
+msgid "Updating to %1…"
+msgstr "%1 にアップデート中…"
+
+msgid "Updated to %1."
+msgstr "%1 にアップデートしました。"
+
+msgid "Something went wrong. Check your internet connection and try again."
+msgstr "問題が発生しました。インターネット接続を確認して、もう一度お試しください。"
+
+msgid "Version %1"
+msgstr "バージョン %1"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Tiling Shortcuts"
+msgstr "タイル化のショートカット"
+
+msgid "Global shortcuts for Kubik's actions. They are also in System Settings › Keyboard › Shortcuts › KWin."
+msgstr "Kubik のアクションのグローバルショートカットです。システム設定 › キーボード › ショートカット › KWin にもあります。"
+
+msgid "Some keys were not saved because another shortcut already uses them: %1"
+msgstr "別のショートカットで既に使用されているため、一部のキーは保存されませんでした: %1"
+
+msgid "Reset to default (%1)"
+msgstr "デフォルトに戻す (%1)"
+
+msgid "none"
+msgstr "なし"
+
+msgid "Restore all defaults"
+msgstr "すべてデフォルトに戻す"
+
+msgid "Kubik can't talk to KWin: a D-Bus tool is missing. Install it with: %1"
+msgstr "Kubik は KWin と通信できません: D-Bus ツールが見つかりません。次のようにインストールしてください: %1"
+
+msgid "Can't check for new versions: a download tool is missing. Install it with: %1"
+msgstr "新しいバージョンを確認できません: ダウンロードツールが見つかりません。次のようにインストールしてください: %1"
+
+msgid "Shortcuts can't be read or changed: a D-Bus tool is missing. Install it with: %1"
+msgstr "ショートカットを読み取りまたは変更できません: D-Bus ツールが見つかりません。次のようにインストールしてください: %1"
+
+msgid "To finish updating Kubik, restart the panel (it disappears for 2 or 3 seconds) or log out and back in."
+msgstr "Kubik のアップデートを完了するには、パネルを再起動する (2〜3 秒間消えます) か、ログアウトして再度ログインしてください。"
+
+msgid "Restart panel"
+msgstr "パネルを再起動"
+
+msgid "Log out"
+msgstr "ログアウト"

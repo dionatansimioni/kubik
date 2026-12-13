@@ -1,0 +1,182 @@
+# Übersetzung des Kubik-Systemabschnittsymbols ins Deutsche.
+# Die Quelltexte (msgid) sind auf Englisch, im QML (i18n) und in
+# src/tray/logic.ts (CURVE_CHOICES). Beim Kompilieren durch tools/msgfmt.mjs erstellt.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "Exceptions"
+msgstr "Ausnahmen"
+
+msgid "Animation"
+msgstr "Animation"
+
+msgid "Check the apps that should always float, outside the tiling."
+msgstr "Anwendungen markieren, die immer schwebend sein sollen, außerhalb des Tilings."
+
+msgid "Class of an app that is not open (e.g. steam)"
+msgstr "Klasse einer nicht geöffneten Anwendung (z. B. steam)"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "not open"
+msgstr "nicht geöffnet"
+
+msgid "Always floating (built-in): %1. Also dialogs, fixed-size windows and windows on some desktops."
+msgstr "Immer schwebend (integriert): %1. Ebenso Dialoge, Fenster mit fester Größe und Fenster auf bestimmten Arbeitsflächen."
+
+msgid "Tiling on"
+msgstr "Tiling an"
+
+msgid "Tiling"
+msgstr "Tiling"
+
+msgid "Gaps"
+msgstr "Abstände"
+
+msgid "px"
+msgstr "px"
+
+msgid "Border"
+msgstr "Rahmen"
+
+msgid "Tile windows on these screens"
+msgstr "Fenster auf diesen Bildschirmen kacheln"
+
+msgid "Configure…"
+msgstr "Einrichten …"
+
+msgid "Duration:"
+msgstr "Dauer:"
+
+msgid "no animation"
+msgstr "keine Animation"
+
+msgid "%1 ms"
+msgstr "%1 ms"
+
+msgid "Curve:"
+msgstr "Kurve:"
+
+msgid "Preview:"
+msgstr "Vorschau:"
+
+msgid "Applies to windows being rearranged and to the fades of the border, the drop preview and the tabs. Plasma's global animation speed also applies."
+msgstr "Gilt für neu angeordnete Fenster sowie für das Ein- und Ausblenden von Rahmen, Ablegevorschau und Reitern. Die globale Animationsgeschwindigkeit von Plasma gilt ebenfalls."
+
+msgid "Tiling:"
+msgstr "Tiling:"
+
+msgid "On (shortcut: Meta+Y)"
+msgstr "Aktiviert (Kurzbefehl: Meta+Y)"
+
+msgid "Gaps between windows:"
+msgstr "Abstände zwischen Fenstern:"
+
+msgid "%1 px"
+msgstr "%1 px"
+
+msgid "Gaps at the screen edges:"
+msgstr "Abstände an den Bildschirmrändern:"
+
+msgid "Highlight border:"
+msgstr "Hervorhebungsrahmen:"
+
+msgid "Around the focused window (system accent color)"
+msgstr "Um das aktive Fenster (System-Akzentfarbe)"
+
+msgid "Border width:"
+msgstr "Rahmenbreite:"
+
+msgid "Smooth"
+msgstr "Sanft"
+
+msgid "Linear"
+msgstr "Linear"
+
+msgid "Strong ease-out"
+msgstr "Starkes Abbremsen"
+
+msgid "Bounce"
+msgstr "Federnd"
+
+msgid "Tiling off (Meta+Y turns it on)"
+msgstr "Tiling aus (Meta+Y schaltet es ein)"
+
+msgid "Tiling on · gaps %1 px · border %2"
+msgstr "Tiling an · Abstände %1 px · Rahmen %2"
+
+msgid "off"
+msgstr "aus"
+
+msgid "Updates:"
+msgstr "Aktualisierungen:"
+
+msgid "Check GitHub for new versions"
+msgstr "Auf GitHub nach neuen Versionen suchen"
+
+msgid "New version %1 available"
+msgstr "Neue Version %1 verfügbar"
+
+msgid "Animations start after you log out and back in."
+msgstr "Die Animationen starten nach dem Ab- und erneuten Anmelden."
+
+msgid "The tiling script is not running. Turn it on in System Settings › Window Management › KWin Scripts."
+msgstr "Das Tiling-Skript läuft nicht. In den Systemeinstellungen › Fensterverwaltung › KWin-Skripte aktivieren."
+
+msgid "Updating to %1…"
+msgstr "Aktualisierung auf %1 …"
+
+msgid "Updated to %1."
+msgstr "Auf %1 aktualisiert."
+
+msgid "Something went wrong. Check your internet connection and try again."
+msgstr "Etwas ist schiefgelaufen. Die Internetverbindung überprüfen und erneut versuchen."
+
+msgid "Version %1"
+msgstr "Version %1"
+
+msgid "Update"
+msgstr "Aktualisieren"
+
+msgid "Tiling Shortcuts"
+msgstr "Tiling-Kurzbefehle"
+
+msgid "Global shortcuts for Kubik's actions. They are also in System Settings › Keyboard › Shortcuts › KWin."
+msgstr "Globale Kurzbefehle für die Aktionen von Kubik. Sie befinden sich auch in den Systemeinstellungen › Tastatur › Kurzbefehle › KWin."
+
+msgid "Some keys were not saved because another shortcut already uses them: %1"
+msgstr "Einige Tastenkombinationen wurden nicht gespeichert, da sie bereits von einem anderen Kurzbefehl verwendet werden: %1"
+
+msgid "Reset to default (%1)"
+msgstr "Auf Standardwert zurücksetzen (%1)"
+
+msgid "none"
+msgstr "keine"
+
+msgid "Restore all defaults"
+msgstr "Alle Standardwerte wiederherstellen"
+
+msgid "Kubik can't talk to KWin: a D-Bus tool is missing. Install it with: %1"
+msgstr "Kubik kann nicht mit KWin kommunizieren: Ein D-Bus-Werkzeug fehlt. Installieren mit: %1"
+
+msgid "Can't check for new versions: a download tool is missing. Install it with: %1"
+msgstr "Suche nach neuen Versionen nicht möglich: Ein Download-Werkzeug fehlt. Installieren mit: %1"
+
+msgid "Shortcuts can't be read or changed: a D-Bus tool is missing. Install it with: %1"
+msgstr "Kurzbefehle können nicht gelesen oder geändert werden: Ein D-Bus-Werkzeug fehlt. Installieren mit: %1"
+
+msgid "To finish updating Kubik, restart the panel (it disappears for 2 or 3 seconds) or log out and back in."
+msgstr "Um die Aktualisierung von Kubik abzuschließen, die Kontrollleiste neu starten (sie verschwindet für 2 bis 3 Sekunden) oder ab- und wieder anmelden."
+
+msgid "Restart panel"
+msgstr "Kontrollleiste neu starten"
+
+msgid "Log out"
+msgstr "Abmelden"

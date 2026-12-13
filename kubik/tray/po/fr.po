@@ -1,0 +1,182 @@
+# Traduction de l'icône de la boîte à miniatures de Kubik en français.
+# Les textes sources (msgid) sont en anglais, dans QML (i18n) et dans
+# src/tray/logic.ts (CURVE_CHOICES). Compilé lors de la compilation par tools/msgfmt.mjs.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "General"
+msgstr "Général"
+
+msgid "Exceptions"
+msgstr "Exceptions"
+
+msgid "Animation"
+msgstr "Animation"
+
+msgid "Check the apps that should always float, outside the tiling."
+msgstr "Cocher les applications qui doivent toujours être flottantes, en dehors de la mosaïque."
+
+msgid "Class of an app that is not open (e.g. steam)"
+msgstr "Classe d'une application non ouverte (ex. : steam)"
+
+msgid "Add"
+msgstr "Ajouter"
+
+msgid "not open"
+msgstr "non ouverte"
+
+msgid "Always floating (built-in): %1. Also dialogs, fixed-size windows and windows on some desktops."
+msgstr "Toujours flottantes (intégrées) : %1. Également les boîtes de dialogue, fenêtres de taille fixe et fenêtres sur certains bureaux."
+
+msgid "Tiling on"
+msgstr "Mosaïque activée"
+
+msgid "Tiling"
+msgstr "Mosaïque"
+
+msgid "Gaps"
+msgstr "Écarts"
+
+msgid "px"
+msgstr "px"
+
+msgid "Border"
+msgstr "Bordure"
+
+msgid "Tile windows on these screens"
+msgstr "Organiser en mosaïque les fenêtres de ces écrans"
+
+msgid "Configure…"
+msgstr "Configurer..."
+
+msgid "Duration:"
+msgstr "Durée :"
+
+msgid "no animation"
+msgstr "sans animation"
+
+msgid "%1 ms"
+msgstr "%1 ms"
+
+msgid "Curve:"
+msgstr "Courbe :"
+
+msgid "Preview:"
+msgstr "Aperçu :"
+
+msgid "Applies to windows being rearranged and to the fades of the border, the drop preview and the tabs. Plasma's global animation speed also applies."
+msgstr "S'applique aux fenêtres lors du réarrangement et aux fondus de la bordure, de l'aperçu de dépôt et des onglets. La vitesse d'animation globale de Plasma s'applique également."
+
+msgid "Tiling:"
+msgstr "Mosaïque :"
+
+msgid "On (shortcut: Meta+Y)"
+msgstr "Activé (raccourci : Meta+Y)"
+
+msgid "Gaps between windows:"
+msgstr "Écarts entre les fenêtres :"
+
+msgid "%1 px"
+msgstr "%1 px"
+
+msgid "Gaps at the screen edges:"
+msgstr "Écarts aux bords de l'écran :"
+
+msgid "Highlight border:"
+msgstr "Bordure de mise en valeur :"
+
+msgid "Around the focused window (system accent color)"
+msgstr "Autour de la fenêtre active (couleur d'accentuation du système)"
+
+msgid "Border width:"
+msgstr "Largeur de la bordure :"
+
+msgid "Smooth"
+msgstr "Fluide"
+
+msgid "Linear"
+msgstr "Linéaire"
+
+msgid "Strong ease-out"
+msgstr "Ralentissement fort"
+
+msgid "Bounce"
+msgstr "Rebond"
+
+msgid "Tiling off (Meta+Y turns it on)"
+msgstr "Mosaïque désactivée (Meta+Y l'active)"
+
+msgid "Tiling on · gaps %1 px · border %2"
+msgstr "Mosaïque activée · écarts %1 px · bordure %2"
+
+msgid "off"
+msgstr "désactivée"
+
+msgid "Updates:"
+msgstr "Mises à jour :"
+
+msgid "Check GitHub for new versions"
+msgstr "Vérifier la disponibilité de nouvelles versions sur GitHub"
+
+msgid "New version %1 available"
+msgstr "Nouvelle version %1 disponible"
+
+msgid "Animations start after you log out and back in."
+msgstr "Les animations débutent après s'être déconnecté puis reconnecté."
+
+msgid "The tiling script is not running. Turn it on in System Settings › Window Management › KWin Scripts."
+msgstr "Le script de mosaïque n'est pas en cours d'exécution. L'activer dans Configuration du système › Gestion des fenêtres › Scripts de KWin."
+
+msgid "Updating to %1…"
+msgstr "Mise à jour vers %1…"
+
+msgid "Updated to %1."
+msgstr "Mis à jour vers %1."
+
+msgid "Something went wrong. Check your internet connection and try again."
+msgstr "Un problème est survenu. Vérifier la connexion Internet et réessayer."
+
+msgid "Version %1"
+msgstr "Version %1"
+
+msgid "Update"
+msgstr "Mettre à jour"
+
+msgid "Tiling Shortcuts"
+msgstr "Raccourcis de la mosaïque"
+
+msgid "Global shortcuts for Kubik's actions. They are also in System Settings › Keyboard › Shortcuts › KWin."
+msgstr "Raccourcis globaux pour les actions de Kubik. Ils se trouvent également dans Configuration du système › Clavier › Raccourcis clavier › KWin."
+
+msgid "Some keys were not saved because another shortcut already uses them: %1"
+msgstr "Certaines touches n'ont pas été enregistrées car un autre raccourci les utilise déjà : %1"
+
+msgid "Reset to default (%1)"
+msgstr "Rétablir la valeur par défaut (%1)"
+
+msgid "none"
+msgstr "aucun"
+
+msgid "Restore all defaults"
+msgstr "Restaurer toutes les valeurs par défaut"
+
+msgid "Kubik can't talk to KWin: a D-Bus tool is missing. Install it with: %1"
+msgstr "Kubik ne peut pas communiquer avec KWin : un outil D-Bus est manquant. L'installer avec : %1"
+
+msgid "Can't check for new versions: a download tool is missing. Install it with: %1"
+msgstr "Impossible de chercher de nouvelles versions : un outil de téléchargement est manquant. L'installer avec : %1"
+
+msgid "Shortcuts can't be read or changed: a D-Bus tool is missing. Install it with: %1"
+msgstr "Impossible de lire ou de modifier les raccourcis : un outil D-Bus est manquant. L'installer avec : %1"
+
+msgid "To finish updating Kubik, restart the panel (it disappears for 2 or 3 seconds) or log out and back in."
+msgstr "Pour terminer la mise à jour de Kubik, redémarrer le panneau (il disparaît pendant 2 ou 3 secondes) ou se déconnecter puis se reconnecter."
+
+msgid "Restart panel"
+msgstr "Redémarrer le panneau"
+
+msgid "Log out"
+msgstr "Se déconnecter"

@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import { keyBindings, langOf, shortcutText } from "../src/kwin/keys";
 
 describe("atalhos: idioma", () => {
-  it("langOf: português para pt_BR/pt-BR/pt; inglês para o resto", () => {
+  it("langOf: português para pt_BR/pt-BR/pt; idiomas disponíveis e padrão", () => {
     for (const l of ["pt_BR", "pt-BR", "pt", "pt-Latn-BR"]) expect(langOf(l)).toBe("pt");
-    for (const l of ["en_US", "de", "C", "", undefined, "ptx"]) expect(langOf(l)).toBe("en");
+    for (const l of ["de", "es", "fr", "ja", "ko", "pl", "zh_CN", "zh_TW"]) expect(langOf(l)).toBe(l);
+    expect(langOf("zh-Hant-TW")).toBe("zh_TW");
+    expect(langOf("zh-Hans")).toBe("zh_CN");
+    for (const l of ["en_US", "it", "C", "", undefined, "ptx"]) expect(langOf(l)).toBe("en");
   });
 
   it("os nomes (chaves do kglobalaccel) não mudam com o idioma; os textos sim", () => {

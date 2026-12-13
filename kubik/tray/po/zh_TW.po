@@ -1,0 +1,182 @@
+# Kubik 系統匣圖示的正體中文翻譯。
+# 來源文字 (msgid) 為英文，位於 QML (i18n) 及
+# src/tray/logic.ts (CURVE_CHOICES) 中。建置時由 tools/msgfmt.mjs 編譯。
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_TW\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Exceptions"
+msgstr "例外"
+
+msgid "Animation"
+msgstr "動畫"
+
+msgid "Check the apps that should always float, outside the tiling."
+msgstr "勾選在鋪排之外應一律保持浮動的應用程式。"
+
+msgid "Class of an app that is not open (e.g. steam)"
+msgstr "未開啟應用程式的類別 (例如 steam)"
+
+msgid "Add"
+msgstr "新增"
+
+msgid "not open"
+msgstr "未開啟"
+
+msgid "Always floating (built-in): %1. Also dialogs, fixed-size windows and windows on some desktops."
+msgstr "一律浮動 (內建)：%1。亦包括對話框、固定大小視窗及某些桌面上的視窗。"
+
+msgid "Tiling on"
+msgstr "鋪排開啟"
+
+msgid "Tiling"
+msgstr "鋪排"
+
+msgid "Gaps"
+msgstr "間距"
+
+msgid "px"
+msgstr "px"
+
+msgid "Border"
+msgstr "邊框"
+
+msgid "Tile windows on these screens"
+msgstr "鋪排這些螢幕上的視窗"
+
+msgid "Configure…"
+msgstr "設定…"
+
+msgid "Duration:"
+msgstr "時長："
+
+msgid "no animation"
+msgstr "無動畫"
+
+msgid "%1 ms"
+msgstr "%1 毫秒"
+
+msgid "Curve:"
+msgstr "曲線："
+
+msgid "Preview:"
+msgstr "預覽："
+
+msgid "Applies to windows being rearranged and to the fades of the border, the drop preview and the tabs. Plasma's global animation speed also applies."
+msgstr "套用於視窗重排以及邊框、置放預覽與分頁的淡入淡出效果。Plasma 的全域動畫速度亦會套用。"
+
+msgid "Tiling:"
+msgstr "鋪排："
+
+msgid "On (shortcut: Meta+Y)"
+msgstr "開啟 (捷徑：Meta+Y)"
+
+msgid "Gaps between windows:"
+msgstr "視窗間距："
+
+msgid "%1 px"
+msgstr "%1 px"
+
+msgid "Gaps at the screen edges:"
+msgstr "螢幕邊緣間距："
+
+msgid "Highlight border:"
+msgstr "突顯邊框："
+
+msgid "Around the focused window (system accent color)"
+msgstr "焦點視窗周圍 (系統強調色)"
+
+msgid "Border width:"
+msgstr "邊框寬度："
+
+msgid "Smooth"
+msgstr "平滑"
+
+msgid "Linear"
+msgstr "線性"
+
+msgid "Strong ease-out"
+msgstr "強烈漸慢"
+
+msgid "Bounce"
+msgstr "彈跳"
+
+msgid "Tiling off (Meta+Y turns it on)"
+msgstr "鋪排關閉 (Meta+Y 開啟)"
+
+msgid "Tiling on · gaps %1 px · border %2"
+msgstr "鋪排開啟 · 間距 %1 px · 邊框 %2"
+
+msgid "off"
+msgstr "關閉"
+
+msgid "Updates:"
+msgstr "更新："
+
+msgid "Check GitHub for new versions"
+msgstr "在 GitHub 上檢查新版本"
+
+msgid "New version %1 available"
+msgstr "有新版本 %1 可用"
+
+msgid "Animations start after you log out and back in."
+msgstr "登出並重新登入後動畫才會開始。"
+
+msgid "The tiling script is not running. Turn it on in System Settings › Window Management › KWin Scripts."
+msgstr "鋪排指令碼未在執行。請在「系統設定」›「視窗管理」›「KWin 指令碼」中開啟。"
+
+msgid "Updating to %1…"
+msgstr "正在更新至 %1…"
+
+msgid "Updated to %1."
+msgstr "已更新至 %1。"
+
+msgid "Something went wrong. Check your internet connection and try again."
+msgstr "發生問題。請檢查網路連線後重試。"
+
+msgid "Version %1"
+msgstr "版本 %1"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Tiling Shortcuts"
+msgstr "鋪排捷徑"
+
+msgid "Global shortcuts for Kubik's actions. They are also in System Settings › Keyboard › Shortcuts › KWin."
+msgstr "Kubik 動作的全域捷徑。亦可在「系統設定」›「鍵盤」›「捷徑」›「KWin」中設定。"
+
+msgid "Some keys were not saved because another shortcut already uses them: %1"
+msgstr "某些按鍵未儲存，因為已被其他捷徑使用：%1"
+
+msgid "Reset to default (%1)"
+msgstr "重設為預設值 (%1)"
+
+msgid "none"
+msgstr "無"
+
+msgid "Restore all defaults"
+msgstr "全部還原為預設值"
+
+msgid "Kubik can't talk to KWin: a D-Bus tool is missing. Install it with: %1"
+msgstr "Kubik 無法與 KWin 通訊：缺少 D-Bus 工具。請使用以下指令安裝：%1"
+
+msgid "Can't check for new versions: a download tool is missing. Install it with: %1"
+msgstr "無法檢查新版本：缺少下載工具。請使用以下指令安裝：%1"
+
+msgid "Shortcuts can't be read or changed: a D-Bus tool is missing. Install it with: %1"
+msgstr "無法讀取或變更捷徑：缺少 D-Bus 工具。請使用以下指令安裝：%1"
+
+msgid "To finish updating Kubik, restart the panel (it disappears for 2 or 3 seconds) or log out and back in."
+msgstr "若要完成 Kubik 更新，請重新啟動面板 (會消失 2 到 3 秒) 或登出後重新登入。"
+
+msgid "Restart panel"
+msgstr "重新啟動面板"
+
+msgid "Log out"
+msgstr "登出"

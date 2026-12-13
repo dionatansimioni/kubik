@@ -23,7 +23,7 @@ Item {
     // Carregado já na criação: os atalhos (filhos) precisam do texto traduzido
     // antes de se registrarem no kglobalaccel.
     property var core: loadCore()
-    // Idioma dos textos dos atalhos (Configurações › Atalhos): "pt" ou "en".
+    // Idioma dos textos dos atalhos (Configurações › Atalhos).
     readonly property string lang: core ? core.langOf(Qt.locale().uiLanguages[0] || Qt.locale().name) : "en"
     // Animação escolhida na bandeja (a mesma do efeito): os fades dos overlays
     // duram 60% dela (250 ms → 150 ms) e usam a mesma curva.
