@@ -15,4 +15,5 @@ for kv in ${KUBIK_KWINRC:-}; do
 done
 SCREEN=${KUBIK_SCREEN:-1280x800}
 dbus-run-session -- kwin_wayland --virtual --xwayland --width "${SCREEN%x*}" --height "${SCREEN#*x}" \
+    --output-count "${KUBIK_OUTPUTS:-1}" \
     --exit-with-session "bash $SCENARIO" > /out/kwin.log 2>&1 || true

@@ -101,6 +101,8 @@ export interface Workspace {
   readonly currentDesktopChanged: Signal;
   /** Telas conectadas (Meta+Shift+seta para uma tela sem janelas). */
   readonly screens?: readonly Output[];
+  /** Uma tela foi ligada, desligada ou mudou. Vem DEPOIS dos outputChanged das janelas. */
+  readonly screensChanged?: Signal;
   /** Quick tile do KWin, para janelas flutuantes (Meta+Shift+setas). */
   slotWindowQuickTileLeft?(): void;
   slotWindowQuickTileRight?(): void;

@@ -6,6 +6,8 @@ const ENFORCE_DELAY_MS = 250;
 const MAX_FIGHTS = 3;
 /** Depois deste tempo sem brigas, uma "briga" é esquecida. */
 const FIGHT_MEMORY_MS = 5000;
+/** Depois de uma tela mudar, o KWin ainda leva um tempo movendo as janelas. */
+const SCREENS_SETTLE_MS = 800;
 import { Tree } from "../core/tree";
 import { type Side, type Zone, dropZone } from "../core/zones";
 import { type Candidate, type Direction, OPPOSITE, neighbor } from "../core/direction";
@@ -135,6 +137,10 @@ export class Controller {
    * caber (achado no estresse com 12 janelas).
    */
   private balanced = false;
+  /** Conta as mudanças de telas: só a última espera confere as janelas. */
+  private screensGen = 0;
+  /** Telas mudando: não briga com o KWin pela geometria até assentar. */
+  private screensSettling = false;
   private readonly unsubscribe: Array<() => void> = [];
   /** Última borda enviada ao QML (para não repetir) e de qual janela. */
   private borderRect: Rect | null = null;
@@ -176,8 +182,11 @@ export class Controller {
     ws.windowActivated.connect(onActivated);
     const onDesktop = () => this.desktopSwitched();
     ws.currentDesktopChanged.connect(onDesktop);
+    const onScreens = () => this.screensChanged();
+    ws.screensChanged?.connect(onScreens);
     this.unsubscribe.push(
       () => ws.currentDesktopChanged.disconnect(onDesktop),
+      () => ws.screensChanged?.disconnect(onScreens),
       () => ws.windowAdded.disconnect(onAdded),
       () => ws.windowRemoved.disconnect(onRemoved),
       () => ws.windowActivated.disconnect(onActivated),
@@ -191,6 +200,7 @@ export class Controller {
   }
 
   stop(): void {
+    this.screensGen++; // cancela a conferência das telas pendente
     this.showBorder(null, null);
     if (this.lastTabs !== "[]") this.host.tabs([]);
     this.lastTabs = "[]";
@@ -222,6 +232,43 @@ export class Controller {
     }
     this.updateBorder();
     this.publishTabs();
+  }
+
+  /** Espera o KWin terminar de mover as janelas e confere todas. */
+  private screensChanged(): void {
+    this.screensSettling = true;
+    const gen = ++this.screensGen;
+    this.host.log("as telas mudaram; conferindo quando assentar");
+    this.host.later(SCREENS_SETTLE_MS, () => {
+      if (gen !== this.screensGen) return;
+      this.screensSettling = false;
+      if (this.enabled) this.screensSettled();
+    });
+  }
+
+  /**
+   * As telas assentaram: quem tinha desistido do tile ganha outra chance e
+   * cada janela volta ao lugar. O arranjo (e as abas) de cada tela se mantém.
+   */
+  private screensSettled(): void {
+    // A tela pode ter voltado como outro objeto (mesmo nome).
+    const screens = this.host.workspace.screens ?? [];
+    for (const [key, place] of this.places) {
+      const output = screens.find((o) => o.name === place.output.name);
+      if (output) this.places.set(key, { output, desktop: place.desktop });
+    }
+    for (const t of this.tracked.values()) this.giveAnotherChance(t);
+    this.balanced = true;
+    for (const t of this.tracked.values()) this.refresh(t);
+    this.balanced = false;
+    for (const key of this.trees.keys()) this.retile(key);
+    this.settleBorder();
+  }
+
+  /** "Não cabia" e "o app brigou com o tile" valiam para o lugar de antes. */
+  private giveAnotherChance(t: Tracked): void {
+    t.noFit = t.rebel = false;
+    t.fights = 0;
   }
 
   /**
@@ -711,6 +758,17 @@ export class Controller {
       // Durante um arrasto a tela da janela muda a cada passo; quem decide é o drop.
       if (t && this.drag?.id !== id) this.refresh(t);
     };
+    // Em outra tela ou área de trabalho, a janela ganha outra chance no tile.
+    // Na mão do usuário, só depois de solta.
+    let movedWhileHeld = false;
+    const onMoved = () => {
+      const t = this.tracked.get(id);
+      if (t && this.drag?.id !== id) {
+        if (w.move || w.resize) movedWhileHeld = true;
+        else this.giveAnotherChance(t);
+      }
+      onChange();
+    };
     const onGeometry = () => this.geometryChanged(id);
     // A borda some no começo do arrasto (também de flutuantes) e volta,
     // assentada, depois de soltar.
@@ -721,10 +779,18 @@ export class Controller {
     const onStepped = (r: Rect) => this.dragStepped(id, r);
     const onFinished = () => {
       this.dragFinished(id);
+      const t = this.tracked.get(id);
+      if (t && movedWhileHeld) {
+        movedWhileHeld = false;
+        this.giveAnotherChance(t);
+        this.refresh(t);
+      }
       this.settleBorder();
     };
-    const signals = [w.minimizedChanged, w.fullScreenChanged, w.desktopsChanged, w.outputChanged];
+    const signals = [w.minimizedChanged, w.fullScreenChanged];
     for (const s of signals) s.connect(onChange);
+    const placeSignals = [w.desktopsChanged, w.outputChanged];
+    for (const s of placeSignals) s.connect(onMoved);
     const onBorder = () => this.coversChanged();
     const borderSignals = [w.minimizedChanged, w.fullScreenChanged, w.maximizedChanged];
     for (const s of borderSignals) s.connect(onBorder);
@@ -747,6 +813,7 @@ export class Controller {
       checkPending: false,
       disconnect: () => {
         signals.forEach((s) => s.disconnect(onChange));
+        placeSignals.forEach((s) => s.disconnect(onMoved));
         borderSignals.forEach((s) => s.disconnect(onBorder));
         w.captionChanged.disconnect(onCaption);
         w.frameGeometryChanged.disconnect(onGeometry);
@@ -983,6 +1050,7 @@ export class Controller {
     const w = t.window;
     if (t.key === null || t.target === null) return false;
     if (this.drag?.id === idOf(w) || w.move || w.resize) return false;
+    if (this.screensSettling) return false;
     if (w.maximizeMode !== 0 || w.fullScreen || w.minimized) return false;
     return !sameRect(w.frameGeometry, t.target, 2);
   }

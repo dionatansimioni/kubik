@@ -11,6 +11,7 @@
 #
 # KUBIK_KWINRC="Grupo/Chave=Valor ...": kwinrc aplicado antes do KWin iniciar.
 # KUBIK_SCREEN=LxA: tamanho da tela virtual (padrão 1280x800).
+# KUBIK_OUTPUTS=N: quantas telas virtuais (padrão 1), lado a lado.
 # KUBIK_EXTRA_PKGS="dir1 dir2": pacotes (scripts ou efeitos) instalados e
 # ativados junto (ex.: o efeito de animação, ou outro script para convivência).
 #
@@ -89,5 +90,6 @@ docker run --rm \
     -e KUBIK_KWINRC="${KUBIK_KWINRC:-}" \
     -e KUBIK_MEM_CYCLES="${KUBIK_MEM_CYCLES:-}" \
     -e KUBIK_SCREEN="${KUBIK_SCREEN:-1280x800}" \
+    -e KUBIK_OUTPUTS="${KUBIK_OUTPUTS:-1}" \
     "$IMAGE" bash -c 'chmod 666 /dev/dri/renderD* && mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix && exec su tester -c "bash /work/testenv/session.sh"'
 echo "$OUT/kwin.log"

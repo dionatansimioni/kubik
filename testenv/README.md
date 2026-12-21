@@ -59,5 +59,5 @@ O `run.sh` instala o `.kwinscript` gerado pelo `scripts/build.py`, ou seja, o me
 ## Limites
 
 - A renderização é por software. Ela serve para validar o que aparece e onde, não desempenho ou animações.
-- Só Wayland, com uma tela virtual de 1280×800 e um único monitor.
+- Só Wayland, com telas virtuais de 1280×800: uma por padrão; `KUBIK_OUTPUTS=2` põe duas lado a lado.
 - A cor de destaque é a padrão do Breeze (`#3daee9`), não a do tema do usuário.

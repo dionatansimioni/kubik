@@ -194,7 +194,9 @@ export class FakeWindow implements KWinWindow {
 export class FakeWorkspace implements Workspace {
   stackingOrder: FakeWindow[] = [];
   private _active: FakeWindow | null = null;
-  readonly screens = [SCREEN_A, SCREEN_B];
+  screens: Output[] = [SCREEN_A, SCREEN_B];
+  /** O KWin move as janelas (outputChanged) ANTES de emitir este (testenv, duas telas). */
+  readonly screensChanged = new FakeSignal();
   /** Quick tiles pedidos ao KWin (janela, direção). */
   readonly quickTiles: Array<[string, string]> = [];
   slotWindowQuickTileLeft(): void {

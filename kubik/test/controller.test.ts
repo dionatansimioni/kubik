@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { rect } from "../src/core/rect";
+import { type Rect, rect } from "../src/core/rect";
 import { Controller, DEFAULT_CONFIG } from "../src/kwin/controller";
 import { DEFAULT_SETTINGS } from "../src/kwin/settings";
 import { OVERLAY_CAPTION } from "../src/kwin/rules";
@@ -390,7 +390,7 @@ describe("Controller", () => {
       closed.push(...w);
     }
     tick();
-    expect(ctl.memoryCounts()).toEqual({ tracked: 0, tiled: 0, trees: 2, places: 2, focusHistory: 0, monocle: 0, subscriptions: 4 });
+    expect(ctl.memoryCounts()).toEqual({ tracked: 0, tiled: 0, trees: 2, places: 2, focusHistory: 0, monocle: 0, subscriptions: 5 });
     // Nenhum sinal das janelas fechadas continua ligado ao Kubik.
     for (const x of closed)
       for (const s of [x.minimizedChanged, x.captionChanged, x.frameGeometryChanged, x.interactiveMoveResizeFinished])
@@ -1360,5 +1360,80 @@ describe("Controller", () => {
       ctl.toggle();
       expect(lastTabs()).toEqual([]);
     });
+  });
+});
+
+describe("trocar de tela (issue #4)", () => {
+  /** Faz o app brigar com o tile até o Kubik desistir dele. */
+  const giveUp = (w: FakeWindow) => {
+    for (let i = 0; i < 4; i++) {
+      w.appSets(rect(60, 40, 500, 400));
+      tick();
+    }
+    expect(logs).toContain(`flutuante '${w.caption}': o app não aceita o tile`);
+  };
+  /** DP-1 tem 1280×800: duas janelas de 700 px de largura mínima não cabem lado a lado. */
+  const twoWide = () => {
+    const [a, b] = ["a", "b"].map((c) => {
+      const w = win(c);
+      w.minSize = { width: 700, height: 300 };
+      return ws.open(w);
+    });
+    expect(logs).toContain("flutuante 'b': não cabe (mínimo 700×300)");
+    return { a, b };
+  };
+
+  it("janela que não cabia numa tela entra no tile ao ir para outra", () => {
+    const { b } = twoWide();
+    b.output = SCREEN_B;
+    expect(b.frameGeometry).toEqual(rect(1284, 4, 992, 992));
+  });
+
+  it("app que brigou com o tile ganha outra chance em outra tela", () => {
+    ws.open(win("a"));
+    const b = ws.open(win("b"));
+    giveUp(b);
+    b.output = SCREEN_B;
+    expect(b.frameGeometry).toEqual(rect(1284, 4, 992, 992));
+  });
+
+  it("e em outra área de trabalho", () => {
+    ws.open(win("a"));
+    const b = ws.open(win("b"));
+    giveUp(b);
+    b.desktops = [DESK_2];
+    ws.switchTo(DESK_2);
+    expect(b.frameGeometry).toEqual(rect(4, 4, 1272, 792));
+  });
+
+  it("arrastada para outra tela, só entra no tile depois de solta", () => {
+    const { b } = twoWide();
+    const held = rect(1400, 100, 500, 400);
+    let during: Rect | undefined;
+    b.interactiveMoveResizeStepped.connect(() => (during = b.frameGeometry));
+    b.dragThrough("move", [held], undefined, undefined, SCREEN_B);
+    expect(during).toEqual(held);
+    expect(b.frameGeometry).toEqual(rect(1284, 4, 992, 992));
+  });
+
+  it("enquanto as telas mudam, o Kubik não briga com o KWin; depois confere tudo", () => {
+    ws.open(win("a"));
+    const b = ws.open(win("b"));
+    ws.screensChanged.emit();
+    for (let i = 0; i < 5; i++) {
+      b.appSets(rect(10 * i, 10, 500, 500));
+      tick(300); // só os timers curtos: as telas ainda não assentaram
+    }
+    expect(logs.some((l) => l.includes("não aceita o tile"))).toBe(false);
+    tick(1000);
+    expect(b.frameGeometry).toEqual(rect(642, 4, 634, 792));
+  });
+
+  it("a tela volta com outro objeto (mesmo nome): a área útil vem da nova", () => {
+    const a = ws.open(win("a"));
+    ws.screens = [{ name: "DP-1" }, SCREEN_B];
+    ws.screensChanged.emit();
+    tick(1000);
+    expect(a.frameGeometry).toEqual(rect(4, 4, 1272, 792));
   });
 });

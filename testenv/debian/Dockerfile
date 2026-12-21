@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         kwin-wayland kwin-style-breeze breeze libkf6config-bin kpackagetool6 \
         plasma-workspace plasma-desktop plasma-sdk breeze-icon-theme \
         qml6-module-qtquick qml6-module-qtquick-window qt6-declarative-dev-tools qml-qt6 qt6-wayland \
-        dbus dbus-x11 python3 python3-dbus python3-pil \
+        dbus dbus-x11 python3 python3-dbus python3-pil libkscreen-bin \
         libgl1-mesa-dri libegl-mesa0 libgbm1 mesa-libgallium \
         fonts-dejavu-core libcap2-bin kcalc xwayland chromium xdotool locales wget \
     && rm -rf /var/lib/apt/lists/* \
